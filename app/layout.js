@@ -1,6 +1,7 @@
 import '../styles/globals.css'
 import { Inter } from 'next/font/google'
-
+import { AuthSessionProvider } from 'a/common/auth/authProviders'
+import AppBar from 'a/components/layout/Appbar'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
@@ -11,7 +12,12 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={inter.className}>Main Layout{children}</body>
+          <body className={inter.className}>
+              <AuthSessionProvider>
+                  <AppBar />
+                  {children}
+              </AuthSessionProvider>
+          </body>
     </html>
   )
 }
